@@ -1,0 +1,93 @@
+1. Project Title  : LSB Image Steganography
+
+2. Name           : Girish Iranna Nadakattin
+
+3.Start date      : 05/11/2025
+
+4.End date        : 12/11/2025
+
+5.Description     : Steganography is the art and science of concealing information by embedding secret 
+                    data within seemingly innocuous content. In this project, the Least Significant Bit 
+                    (LSB) technique is used, where bits of unused image data are replaced with bits of 
+                    valuable information. Both the sender and receiver possess a unique key or secret that
+                    enables them to extract the hidden data from the image. This project also provides a 
+                    foundational understanding of image processing techniques and their practical applications.
+
+6.Sample input and outputs:
+
+   Key Features:
+   - Encodes text files into 24-bit BMP images
+   - Decodes hidden messages from stego images
+   - Supports multiple file formats (.txt, .c, .sh, .h)
+   - Verifies image capacity before encoding
+   - Uses magic string "#*" for stego image identification
+   - Maintains original image dimensions and quality
+
+
+   ENCODING PROCESS:
+
+   Input:
+   - Source Image: beautiful.bmp (1024×768)
+   - Secret File: secret.txt containing "My password is PASSWORD ;)"
+   - Command: ./a.out -e beautiful.bmp secret.txt
+
+   Output:
+   - Console Output:
+
+    INFO : Output File not mentioned. Creating stego.bmp as default
+    INFO : ## Encoding Procedure Started ##
+    INFO : Opening required files
+    INFO : Opened beautiful.bmp
+    INFO : Opened secret.txt
+    INFO : Opened output image
+    INFO : Done
+    INFO: ## Encoding Procedure Started ##
+    INFO : Checking for beautiful.bmp capacity to handle secret.txt
+    INFO : Done. Found OK
+    INFO : Copying image Header
+    INFO : Done
+    INFO : Encoding Magic String Signature
+    INFO : Done
+    INFO : Encoding secret.txt File Extension
+    INFO : Done
+    INFO : Encoding Secret.txt File Size
+    INFO : Done
+    INFO : Encoding secret.txt File Data
+    INFO : Done
+    INFO : Copying Left Over Data
+    INFO : Done
+    INFO : ## Encoding Done Successfully ##
+   DECODING PROCESS:
+
+   Input:
+   - Stego Image: stego.bmp
+   - Command: ./a.out -d stego.bmp
+
+   Output:
+    INFO : ## Decoding Procedure Started ##
+    INFO : Opening required Files
+    INFO : Opened Beautiful.bmp
+    INFO : Decoding magic String Signature
+    INFO : Done
+    INFO : Decoding secret file extension size
+    INFO : Done
+    INFO : Decoding Output File Extension
+    INFO : Done
+    INFO : Decoding secret file size.
+    INFO : Done
+    INFO : Output File not mentioned. Creating Decoded_secret.txt as default
+    INFO : Openend Decoded_secret.txt
+    INFO : Decoding secret file Data.
+    INFO : Done
+    INFO : ## Decoding Done Successfully ##
+   FILE COMPARISON:
+
+   Original vs Stego Image:
+   - File sizes: Both 2,359,351 bytes (identical)
+   - Visual appearance: No visible difference
+   - Pixel analysis: Only LSBs modified 
+   
+   Original vs Decoded Secret:
+   - secret.txt: "My password is PASSWORD ;)" 
+   - decoded.txt: "My password is PASSWORD ;)"
+   - Content: Exactly identical
